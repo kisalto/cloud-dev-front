@@ -17,10 +17,10 @@ export default function App() {
 
   const carregarTudo = async () => {
     const [resUnidades, resSetores, resSalas, resReservas] = await Promise.all([
-      api.get('/unidades'),
-      api.get('/setores'),
-      api.get('/salas'),
-      api.get('/reservas')
+      axios.get('http://3.22.25.157:3000/unidades'),
+      axios.get('http://3.22.25.157:3000/setores'),
+      axios.get('http://3.22.25.157:3000/salas'),
+      axios.get('http://3.22.25.157:3000/reservas')
     ]);
 
     setUnidades(resUnidades.data);
@@ -30,38 +30,19 @@ export default function App() {
   };
 
   const criarUnidade = async () => {
-    await api.post('/unidades', {
-      nome: 'Nova Unidade',
-      descricao: 'Teste'
-    });
-
+    await axios.post('http://3.22.25.157:3000/unidades', { nome: 'Nova Unidade', descricao: 'Teste' });
     carregarTudo();
   };
 
   const criarSetor = async () => {
-    if (unidades.length === 0) {
-      return alert('Crie uma unidade primeiro!');
-    }
-
-    await api.post('/setores', {
-      nome: 'Novo Setor',
-      unidade_id: unidades[0].id
-    });
-
+    if (unidades.length === 0) return alert('Crie uma unidade primeiro!');
+    await axios.post('http://3.22.25.157:3000/setores', { nome: 'Novo Setor', unidade_id: unidades[0].id });
     carregarTudo();
   };
 
   const criarSala = async () => {
-    if (setores.length === 0) {
-      return alert('Crie um setor primeiro!');
-    }
-
-    await api.post('/salas', {
-      nome: 'Nova Sala',
-      capacidade: 30,
-      setor_id: setores[0].id
-    });
-
+    if (setores.length === 0) return alert('Crie um setor primeiro!');
+    await axios.post('http://3.22.25.157:3000/salas', { nome: 'Nova Sala', capacidade: 30, setor_id: setores[0].id });
     carregarTudo();
   };
 
@@ -71,7 +52,7 @@ export default function App() {
     }
 
     try {
-      await api.post('/reservas', {
+      await axios.post('http://3.22.25.157:3000/reservas', {
         sala_id: salas[0].id,
         responsavel: 'Rubens',
         data_reserva: '2026-10-10',
