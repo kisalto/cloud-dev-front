@@ -13,10 +13,10 @@ export default function App() {
 
   const carregarTudo = async () => {
     const [resUnidades, resSetores, resSalas, resReservas] = await Promise.all([
-      axios.get('http://localhost:3000/unidades'),
-      axios.get('http://localhost:3000/setores'),
-      axios.get('http://localhost:3000/salas'),
-      axios.get('http://localhost:3000/reservas')
+      axios.get('http://3.22.25.157:3000/unidades'),
+      axios.get('http://3.22.25.157:3000/setores'),
+      axios.get('http://3.22.25.157:3000/salas'),
+      axios.get('http://3.22.25.157:3000/reservas')
     ]);
     setUnidades(resUnidades.data);
     setSetores(resSetores.data);
@@ -25,26 +25,26 @@ export default function App() {
   };
 
   const criarUnidade = async () => {
-    await axios.post('http://localhost:3000/unidades', { nome: 'Nova Unidade', descricao: 'Teste' });
+    await axios.post('http://3.22.25.157:3000/unidades', { nome: 'Nova Unidade', descricao: 'Teste' });
     carregarTudo();
   };
 
   const criarSetor = async () => {
     if (unidades.length === 0) return alert('Crie uma unidade primeiro!');
-    await axios.post('http://localhost:3000/setores', { nome: 'Novo Setor', unidade_id: unidades[0].id });
+    await axios.post('http://3.22.25.157:3000/setores', { nome: 'Novo Setor', unidade_id: unidades[0].id });
     carregarTudo();
   };
 
   const criarSala = async () => {
     if (setores.length === 0) return alert('Crie um setor primeiro!');
-    await axios.post('http://localhost:3000/salas', { nome: 'Nova Sala', capacidade: 30, setor_id: setores[0].id });
+    await axios.post('http://3.22.25.157:3000/salas', { nome: 'Nova Sala', capacidade: 30, setor_id: setores[0].id });
     carregarTudo();
   };
 
   const criarReserva = async () => {
     if (salas.length === 0) return alert('Crie uma sala primeiro!');
     try {
-      await axios.post('http://localhost:3000/reservas', {
+      await axios.post('http://3.22.25.157:3000/reservas', {
         sala_id: salas[0].id,
         responsavel: 'Rubens',
         data_reserva: '2026-10-10',
