@@ -1,11 +1,41 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
+interface Unidade {
+  id: number;
+  nome: string;
+  descricao: string;
+}
+
+interface Setor {
+  id: number;
+  nome: string;
+  unidade_id: number;
+}
+
+interface Sala {
+  id: number;
+  nome: string;
+  capacidade: number;
+  setor_id: number;
+}
+
+interface Reserva {
+  id: number;
+  sala_id: number;
+  responsavel: string;
+  data_reserva: string; // ISO date string
+  hora_inicio: string; // HH:mm:ss
+  hora_fim: string; // HH:mm:ss
+}
+
+
+
 export default function App() {
-  const [unidades, setUnidades] = useState<any[]>([]);
-  const [setores, setSetores] = useState<any[]>([]);
-  const [salas, setSalas] = useState<any[]>([]);
-  const [reservas, setReservas] = useState<any[]>([]);
+  const [unidades, setUnidades] = useState<Unidade[]>([]);
+  const [setores, setSetores] = useState<Setor[]>([]);
+  const [salas, setSalas] = useState<Sala[]>([]);
+  const [reservas, setReservas] = useState<Reserva[]>([]);
 
   useEffect(() => {
     carregarTudo();
@@ -44,7 +74,7 @@ export default function App() {
   const criarReserva = async () => {
     if (salas.length === 0) return alert('Crie uma sala primeiro!');
     try {
-      await axios.post('http://3.22.25.157:3000/reservas', {
+      await axios.post('http://localhost:3000/reservas', {
         sala_id: salas[0].id,
         responsavel: 'Rubens',
         data_reserva: '2026-10-10',
